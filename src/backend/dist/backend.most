@@ -1,0 +1,99 @@
+// Version: 1.0.0
+type CaseStudy__557772653 =
+  {
+    afterSnapshot : Text;
+    beforeSnapshot : Text;
+    clientChallenge : Text;
+    id : Nat;
+    metrics : [Text];
+    results : Text;
+    title : Text;
+    writingProcess : Text
+  };
+type Category__634853300 =
+  {#blog; #caseStudy; #creativeFiction; #instagram; #youtube};
+type ContactSubmission__397518865 =
+  {
+    email : Text;
+    id : Nat;
+    name : Text;
+    projectDescription : Text;
+    submittedAt : Int
+  };
+type HttpHeader__950506635 = {name : Text; value : Text};
+type HttpMethod__242953931 = {#get; #head; #post};
+type HttpRequest__860563697 =
+  {
+    body : ?Blob;
+    headers : [HttpHeader__950506635];
+    max_response_bytes : ?Nat64;
+    method : HttpMethod__242953931;
+    transform :
+      ?{
+         context : Blob;
+         function :
+           shared query HttpTransformArgs__657202093 ->
+             async HttpResponse__164242434
+       };
+    url : Text
+  };
+type HttpResponse__164242434 =
+  {body : Blob; headers : [HttpHeader__950506635]; status : Nat};
+type HttpTransformArgs__657202093 =
+  {context : Blob; response : HttpResponse__164242434};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type PaymentRecord__879948694 =
+  {
+    amountPaid : Nat;
+    clientEmail : Text;
+    clientName : Text;
+    createdAt : Timestamp__301639476;
+    orderId : Text;
+    projectType : Text
+  };
+type PortfolioItem__286155570 =
+  {
+    category : Category__634853300;
+    content : Text;
+    datePublished : Int;
+    description : Text;
+    excerpt : Text;
+    id : Nat;
+    tags : [Text];
+    title : Text
+  };
+type Timestamp__301639476 = Int;
+actor {
+  stable caseStudies :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CaseStudy__557772653]];
+      var elementIndex : Nat__490723111
+    };
+  stable contactSubmissions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ContactSubmission__397518865]];
+      var elementIndex : Nat__490723111
+    };
+  stable ic :
+    actor {
+      http_request :
+        shared HttpRequest__860563697 -> async HttpResponse__164242434
+    };
+  stable payments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?PaymentRecord__879948694]];
+      var elementIndex : Nat__490723111
+    };
+  stable portfolioItems :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?PortfolioItem__286155570]];
+      var elementIndex : Nat__490723111
+    };
+  stable stripeApiBase : Text;
+  stable stripeSecretKey : Text
+};

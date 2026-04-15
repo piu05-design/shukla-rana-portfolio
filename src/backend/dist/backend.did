@@ -1,0 +1,84 @@
+type Timestamp = int;
+type PortfolioItem = 
+ record {
+   category: Category;
+   content: text;
+   datePublished: int;
+   description: text;
+   excerpt: text;
+   id: nat;
+   tags: vec text;
+   title: text;
+ };
+type PaymentRecord = 
+ record {
+   amountPaid: nat;
+   clientEmail: text;
+   clientName: text;
+   createdAt: Timestamp;
+   orderId: text;
+   projectType: text;
+ };
+type HttpTransformArgs = 
+ record {
+   context: blob;
+   response: HttpResponse;
+ };
+type HttpResponse = 
+ record {
+   body: blob;
+   headers: vec HttpHeader;
+   status: nat;
+ };
+type HttpHeader = 
+ record {
+   name: text;
+   value: text;
+ };
+type ContactSubmission = 
+ record {
+   email: text;
+   id: nat;
+   name: text;
+   projectDescription: text;
+   submittedAt: int;
+ };
+type ContactInput = 
+ record {
+   email: text;
+   name: text;
+   projectDescription: text;
+ };
+type Category = 
+ variant {
+   blog;
+   caseStudy;
+   creativeFiction;
+   instagram;
+   youtube;
+ };
+type CaseStudy = 
+ record {
+   afterSnapshot: text;
+   beforeSnapshot: text;
+   clientChallenge: text;
+   id: nat;
+   metrics: vec text;
+   results: text;
+   title: text;
+   writingProcess: text;
+ };
+service : {
+  addCaseStudy: (study: CaseStudy) -> (nat);
+  addPortfolioItem: (item: PortfolioItem) -> (nat);
+  confirmPayment: (orderId: text, clientName: text, clientEmail: text,
+   projectType: text, amountPaid: nat) -> ();
+  createPaymentIntent: (clientName: text, clientEmail: text, projectType:
+   text, amount: nat) -> (text);
+  getCaseStudies: () -> (vec CaseStudy) query;
+  getContactSubmissions: () -> (vec ContactSubmission) query;
+  getPayments: () -> (vec PaymentRecord) query;
+  getPortfolioItems: () -> (vec PortfolioItem) query;
+  stripHeaders: (args: HttpTransformArgs) -> (HttpResponse) query;
+  submitContact: (input: ContactInput) -> (nat);
+}

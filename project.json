@@ -1,0 +1,19 @@
+{
+  "overview": "A luxury content writing portfolio for Shukla Rana with Stripe payment integration, allowing clients to book projects via a \"Book Now\" button, enter custom quotes, and receive automatic payment confirmation.",
+  "features": [
+    "Book Now button on every portfolio service card",
+    "Custom project quote input (minimum $100)",
+    "Stripe payment processing",
+    "In-app payment confirmation page",
+    "Automatic email notification to Shukla after payment"
+  ],
+  "category": "portfolio",
+  "tags": [
+    "portfolio",
+    "content-writing",
+    "stripe",
+    "payments",
+    "luxury"
+  ],
+  "last_updated": "2026-04-14T18:03:11.689Z"
+}

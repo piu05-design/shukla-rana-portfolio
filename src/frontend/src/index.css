@@ -1,0 +1,212 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Fraunces";
+    --font-body: "DM Sans";
+    --font-mono: "ui-monospace", "SFMono-Regular", monospace;
+    --radius: 0.75rem;
+
+    /* Deep black background */
+    --background: 0.08 0.005 60;
+    --foreground: 0.93 0.015 85;
+
+    /* Dark charcoal card */
+    --card: 0.13 0.008 55;
+    --card-foreground: 0.93 0.015 85;
+    --popover: 0.13 0.008 55;
+    --popover-foreground: 0.93 0.015 85;
+
+    /* Rich gold primary */
+    --primary: 0.75 0.16 85;
+    --primary-foreground: 0.08 0.005 60;
+
+    /* Dark muted section */
+    --secondary: 0.16 0.01 55;
+    --secondary-foreground: 0.75 0.05 80;
+    --muted: 0.16 0.01 55;
+    --muted-foreground: 0.6 0.02 80;
+
+    /* Deep purple accent */
+    --accent: 0.45 0.18 295;
+    --accent-foreground: 0.93 0.01 295;
+
+    --destructive: 0.5 0.22 22;
+    --destructive-foreground: 0.97 0.01 22;
+
+    --border: 0.22 0.015 60;
+    --input: 0.22 0.015 60;
+    --ring: 0.75 0.16 85;
+
+    --chart-1: 0.75 0.16 85;
+    --chart-2: 0.45 0.18 295;
+    --chart-3: 0.82 0.14 88;
+    --chart-4: 0.65 0.18 78;
+    --chart-5: 0.38 0.2 290;
+
+    --sidebar: 0.13 0.008 55;
+    --sidebar-foreground: 0.93 0.015 85;
+    --sidebar-primary: 0.75 0.16 85;
+    --sidebar-primary-foreground: 0.08 0.005 60;
+    --sidebar-accent: 0.16 0.01 55;
+    --sidebar-accent-foreground: 0.75 0.05 80;
+    --sidebar-border: 0.22 0.015 60;
+    --sidebar-ring: 0.75 0.16 85;
+  }
+
+  .dark {
+    --background: 0.08 0.005 60;
+    --foreground: 0.93 0.015 85;
+    --card: 0.13 0.008 55;
+    --card-foreground: 0.93 0.015 85;
+    --popover: 0.13 0.008 55;
+    --popover-foreground: 0.93 0.015 85;
+
+    --primary: 0.75 0.16 85;
+    --primary-foreground: 0.08 0.005 60;
+
+    --secondary: 0.16 0.01 55;
+    --secondary-foreground: 0.75 0.05 80;
+    --muted: 0.16 0.01 55;
+    --muted-foreground: 0.6 0.02 80;
+
+    --accent: 0.45 0.18 295;
+    --accent-foreground: 0.93 0.01 295;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.92 0.01 25;
+
+    --border: 0.22 0.015 60;
+    --input: 0.22 0.015 60;
+    --ring: 0.75 0.16 85;
+
+    --chart-1: 0.75 0.16 85;
+    --chart-2: 0.45 0.18 295;
+    --chart-3: 0.82 0.14 88;
+    --chart-4: 0.65 0.18 78;
+    --chart-5: 0.38 0.2 290;
+
+    --sidebar: 0.13 0.008 55;
+    --sidebar-foreground: 0.93 0.015 85;
+    --sidebar-primary: 0.75 0.16 85;
+    --sidebar-primary-foreground: 0.08 0.005 60;
+    --sidebar-accent: 0.16 0.01 55;
+    --sidebar-accent-foreground: 0.75 0.05 80;
+    --sidebar-border: 0.22 0.015 60;
+    --sidebar-ring: 0.75 0.16 85;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-colors-smooth {
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s
+      ease;
+  }
+
+  .font-display {
+    font-family: var(--font-display), "Georgia", serif;
+  }
+
+  .font-body {
+    font-family: var(--font-body), "system-ui", sans-serif;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .section-padding {
+    @apply px-4 md:px-8 lg:px-16 py-16 md:py-24;
+  }
+
+  /* Luxury gold gradient — replaces gradient-terracotta */
+  .gradient-gold {
+    background: linear-gradient(
+      135deg,
+      oklch(0.75 0.16 85),
+      oklch(0.65 0.18 78)
+    );
+  }
+
+  /* Lighter gold gradient for subtle accents */
+  .gradient-gold-subtle {
+    background: linear-gradient(
+      135deg,
+      oklch(0.82 0.14 88),
+      oklch(0.72 0.16 82)
+    );
+  }
+
+  /* Deep purple gradient — replaces gradient-teal */
+  .gradient-purple {
+    background: linear-gradient(
+      135deg,
+      oklch(0.45 0.18 295),
+      oklch(0.38 0.2 290)
+    );
+  }
+
+  /* Dark section gradient — replaces gradient-warm */
+  .gradient-dark {
+    background: linear-gradient(
+      180deg,
+      oklch(0.08 0.005 60),
+      oklch(0.12 0.008 55)
+    );
+  }
+
+  /* Dark alternating section gradient */
+  .gradient-dark-section {
+    background: linear-gradient(
+      180deg,
+      oklch(0.12 0.008 55),
+      oklch(0.16 0.01 55)
+    );
+  }
+
+  .sr-eyebrow {
+    @apply text-xs font-semibold tracking-widest uppercase text-primary;
+  }
+
+  .sr-mono {
+    font-family: var(--font-mono);
+  }
+
+  .shadow-card {
+    box-shadow: 0 2px 12px 0 oklch(0 0 0 / 0.4), 0 1px 3px 0 oklch(0 0 0 / 0.3);
+  }
+
+  .shadow-card-hover {
+    box-shadow: 0 8px 24px 0 oklch(0 0 0 / 0.5), 0 2px 6px 0 oklch(0 0 0 / 0.35),
+      0 0 0 1px oklch(0.75 0.16 85 / 0.15);
+  }
+
+  .shadow-gold-glow {
+    box-shadow: 0 0 20px 0 oklch(0.75 0.16 85 / 0.25), 0 4px 12px 0
+      oklch(0 0 0 / 0.4);
+  }
+}
